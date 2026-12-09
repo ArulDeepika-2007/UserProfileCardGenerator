@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <header class="page-header">
+        <span class="eyebrow">Flask + Vanilla JS</span>
+        <h1>User Profile Card Generator</h1>
+        <p class="subtitle">
+          Enter your details below to validate your profile on the Flask backend
+          and generate a clean profile card.
+        </p>
+      </header>
+
+      <section class="workspace-grid">
+        <div class="panel form-panel">
+          <h2 class="panel-title">Profile Details</h2>
+
+          <form id="profileForm" novalidate>
+            <div class="form-group">
+              <label for="nameInput">Name</label>
+              <input
+                type="text"
+                id="nameInput"
+                name="name"
+                placeholder="e.g. Alex Rivera"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="bioInput">Bio</label>
+              <textarea
+                id="bioInput"
+                name="bio"
+                rows="4"
+                placeholder="Write a short bio (maximum 300 characters)..."
+              ></textarea>
+              <div class="field-meta">
+                <span class="hint">HTML tags are displayed safely as plain text.</span>
+                <span id="bioCounter" class="char-counter">0 / 300</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="imageUrlInput">Image URL</label>
+              <input
+                type="text"
+                id="imageUrlInput"
+                name="image_url"
+                placeholder="https://images.unsplash.com/..."
+              />
+              <span class="hint">Must begin with https://</span>
+            </div>
+
+            <button type="submit" id="generateBtn" class="btn-primary">
+              Generate Profile
+            </button>
+          </form>
+
+          <div
+            id="statusMessage"
+            class="status-message hidden"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </div>
+
+        <div class="panel preview-panel">
+          <h2 class="panel-title">Generated Card</h2>
+          <div id="profileCardContainer" class="card-container">
+            <div class="empty-state">
+              <div class="empty-avatar" aria-hidden="true">👤</div>
+              <p class="empty-title">No profile generated yet</p>
+              <p class="empty-text">
+                Fill out the form and click <strong>Generate Profile</strong> to
+                preview your card here.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
